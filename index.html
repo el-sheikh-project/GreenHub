@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenHub | جرين هاب للزراعة المنزلية</title>
+    <meta name="description" content="متجر جرين هاب المتخصص في أدوات الزراعة المنزلية، البذور العضوية، وأنظمة الري الذكية.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Overlay for cart -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <span>جرين <strong class="text-gradient">هاب</strong></span>
+            </a>
+            <nav class="nav-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#shop">المتجر</a>
+                <a href="#about">من نحن</a>
+            </nav>
+            <div class="header-actions">
+                <button class="cart-btn" id="openCartBtn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>ابدأ حديقتك المنزلية اليوم!</h1>
+            <p>نوفر لك أفضل الأدوات، البذور العضوية، وأنظمة الري الذكية لتجعل زراعة النباتات في منزلك أسهل وأمتع من أي وقت مضى.</p>
+            <a href="#shop" class="btn btn-primary">تصفح المنتجات <i class="fa-solid fa-arrow-left"></i></a>
+        </div>
+    </section>
+
+    <!-- Main Shop Section -->
+    <main class="shop-section" id="shop">
+        <div class="container">
+            <div class="section-title">
+                <h2>منتجاتنا المميزة</h2>
+                <p>كل ما تحتاجه للزراعة المنزلية في مكان واحد</p>
+            </div>
+            
+            <!-- Category Filter -->
+            <div class="categories" id="categoriesFilter">
+                <button class="cat-btn active" data-filter="all">الكل</button>
+                <button class="cat-btn" data-filter="seeds">بذور عضوية</button>
+                <button class="cat-btn" data-filter="tools">أدوات يد</button>
+                <button class="cat-btn" data-filter="irrigation">أنظمة ري</button>
+                <button class="cat-btn" data-filter="fertilizers">أسمدة زراعية</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be injected here via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="about">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="#" class="logo footer-logo">
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>جرين <strong>هاب</strong></span>
+                </a>
+                <p>الطبيعة بين يديك. متجرك الأول المتخصص بكافة مستلزمات الزراعة المنزلية الذكية.</p>
+            </div>
+            <div class="footer-col">
+                <h3>روابط هامة</h3>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#shop">المتجر</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>تواصل معنا</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 جرين هاب. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <button class="close-cart" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Cart items injected via JS -->
+            <div class="empty-cart-msg">السلة فارغة حالياً</div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>الإجمالي:</span>
+                <span class="total-price" id="cartTotalPrice">0 ج.م</span>
+            </div>
+            
+            <div class="checkout-form">
+                <h4>بيانات التوصيل</h4>
+                <input type="text" id="customerName" placeholder="الاسم الكريم" required>
+                <input type="text" id="customerAddress" placeholder="عنوان التوصيل بالكامل" required>
+                <button class="btn btn-whatsapp" id="checkoutBtn">
+                    <i class="fa-brands fa-whatsapp"></i> إتمام الطلب عبر واتساب
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
